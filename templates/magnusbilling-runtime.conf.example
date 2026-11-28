@@ -1,0 +1,7 @@
+## Review each path independently. Use existing package or service rules where present.
+## The owner and mode shown are examples. Set them to the consuming service's needs.
+## Check consumer users, groups and required traversal/write access on an isolated boot.
+## Both rules are fully commented. Each d row has type, path, mode, user, group, age and argument.
+
+# d /run/mysqld 0755 mysql mysql - -
+# d /run/magnus 0750 asterisk asterisk - -

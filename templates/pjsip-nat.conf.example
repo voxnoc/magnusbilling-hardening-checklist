@@ -1,0 +1,22 @@
+;; Example for a local Asterisk bind behind IPv4 NAT. All config lines are commented.
+;; The addresses are reserved for documentation. Replace them with verified network values.
+;; Apply the transport fields to the existing transport or use a unique transport name.
+;; Merge the endpoint flags into an existing authorized endpoint. The endpoint snippet
+;; needs its existing authentication, context and address-of-record relationships.
+;; Plan transport changes for a maintenance window with rollback.
+
+; [reference-nat-udp]
+; type = transport
+; protocol = udp
+; bind = 192.0.2.10:5060
+; local_net = 192.0.2.0/24
+; external_signaling_address = 198.51.100.10
+; external_media_address = 198.51.100.10
+
+; [reference-nat-endpoint]
+; type = endpoint
+; transport = reference-nat-udp
+; direct_media = no
+; force_rport = yes
+; rewrite_contact = yes
+; rtp_symmetric = yes

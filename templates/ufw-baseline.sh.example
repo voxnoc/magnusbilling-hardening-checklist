@@ -1,0 +1,13 @@
+## Dry-run review for a local PBX. Every example command is commented out.
+## Set ADMIN_CIDR, SSH_PORT, SIP_PEER_CIDR, SIP_PORT and MEDIA_PEER_CIDR.
+## Set RTP_START and RTP_END from the effective Asterisk RTP configuration.
+## Panel example is for HTTPS on the host, reachable only by trusted admin sources.
+## Review each address family, every approved peer and each transport individually.
+## Signaling and media may originate from different networks.
+## Check console access and existing rules before changing an active firewall.
+
+# sudo ufw --dry-run default deny incoming
+# sudo ufw --dry-run allow proto tcp from "$ADMIN_CIDR" to any port "$SSH_PORT"
+# sudo ufw --dry-run allow proto tcp from "$ADMIN_CIDR" to any port 443
+# sudo ufw --dry-run allow proto udp from "$SIP_PEER_CIDR" to any port "$SIP_PORT"
+# sudo ufw --dry-run allow proto udp from "$MEDIA_PEER_CIDR" to any port "${RTP_START}:${RTP_END}"

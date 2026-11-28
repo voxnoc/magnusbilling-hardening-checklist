@@ -1,0 +1,17 @@
+# Example Fail2ban jail for Asterisk's UDP SIP listener and file logger.
+# Compare with the package's asterisk jail before using this alternate name.
+# Confirm your log path, listening port, retry policy and ban action.
+# For TCP/TLS, review a transport-specific jail/action rather than reusing this UDP rule.
+# Run the package's configuration and log matching checks in an isolated environment.
+
+[magnusbilling-sip]
+enabled = false
+filter = asterisk
+backend = polling
+logpath = /var/log/asterisk/messages
+port = 5060
+protocol = udp
+usedns = no
+maxretry = 5
+findtime = 600
+bantime = 600
