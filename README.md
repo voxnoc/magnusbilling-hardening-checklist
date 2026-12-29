@@ -221,3 +221,7 @@ python -B scripts/validate.py --online
 The validator checks the checklist structure, template syntax and inactive defaults, and link destinations. Use the local inspection commands above to verify effective host policy.
 
 [MIT license](LICENSE) · [Security reporting](SECURITY.md)
+
+## Automated Read-Only Smoke Check (Dec 2026 CVEs & Survival Signals)
+
+Verify code-level patch markers for `CVE-2026-83804`, `CVE-2026-151096`, `CVE-2026-151097`, and `CVE-2023-30258` plus exposed 5038/3306, Fail2Ban PJSIP silence, and `sshd -T` locally with [`voxnoc/mb-check`](https://github.com/voxnoc/mb-check) (single-file MIT bash script, zero writes, zero outbound traffic).
